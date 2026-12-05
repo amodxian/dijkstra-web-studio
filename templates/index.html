@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dijkstra Studio | Shortest Path Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">D</div>
+    <div class="brand-copy">
+      <div class="brand-name">Dijkstra Studio</div>
+      <div class="brand-subtitle">Shortest Path Learning Lab</div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <span class="top-pill"><span class="live-dot"></span> INTERACTIVE GRAPH LAB</span>
+  </header>
+
+  <main class="app-shell">
+    <section class="intro-row">
+      <div>
+        <div class="eyebrow">GRAPH ALGORITHMS / 01</div>
+        <h1>Explore the shortest path.</h1>
+        <p class="intro-copy">Build a weighted graph, choose a search approach, and watch Dijkstra find the lowest-cost route.</p>
+      </div>
+      <div class="intro-stat">
+        <span class="stat-number">10</span>
+        <span class="stat-label">ready-to-load<br>sample graphs</span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <section class="control-card">
+          <div class="section-heading"><span class="step-number">01</span><div><h2>Start with a sample</h2><p>Load a graph to explore.</p></div></div>
+          <select id="sampleSelect" class="field"></select>
+          <button id="loadSampleBtn" class="btn btn-soft full">↻ &nbsp; Load sample graph</button>
+        </section>
+
+        <section class="control-card">
+          <div class="section-heading"><span class="step-number">02</span><div><h2>Build your graph</h2><p>Choose a canvas tool.</p></div></div>
+          <div class="tool-grid" id="toolGrid">
+            <button class="tool-btn active" data-tool="select"><span>↖</span>Select</button>
+            <button class="tool-btn" data-tool="add-node"><span>＋</span>Add node</button>
+            <button class="tool-btn" data-tool="add-edge"><span>⤳</span>Add edge</button>
+            <button class="tool-btn" data-tool="delete-node"><span>⌫</span>Delete node</button>
+            <button class="tool-btn" data-tool="delete-edge"><span>−</span>Delete edge</button>
+          </div>
+          <label class="switch-row"><input type="checkbox" id="directedToggle"><span class="switch"></span><span>Directed graph</span></label>
+          <p class="tool-help" id="toolHelp">Click a node to inspect it. Drag nodes to reposition them.</p>
+        </section>
+
+        <section class="control-card">
+          <div class="section-heading"><span class="step-number">03</span><div><h2>Find shortest path</h2><p>Set your source and destination.</p></div></div>
+          <label class="field-label" for="algorithmSelect">Algorithm implementation</label>
+          <select id="algorithmSelect" class="field">
+            <option value="heap">Dijkstra · Binary heap</option>
+            <option value="linear">Dijkstra · Linear scan</option>
+          </select>
+          <div class="two-fields">
+            <div><label class="field-label" for="sourceSelect">Start</label><select id="sourceSelect" class="field"></select></div>
+            <div><label class="field-label" for="targetSelect">Target</label><select id="targetSelect" class="field"></select></div>
+          </div>
+          <button id="solveBtn" class="btn btn-primary full">▶ &nbsp; Find shortest path</button>
+          <button id="clearBtn" class="btn btn-quiet full">Clear graph</button>
+        </section>
+
+        <div class="sidebar-note"><span class="note-icon">ⓘ</span><span>Dijkstra requires non-negative edge weights. Negative weights are not supported.</span></div>
+      </aside>
+
+      <section class="main-column">
+        <section class="graph-card">
+          <div class="graph-toolbar">
+            <div><div class="card-kicker">VISUAL GRAPH EDITOR</div><h2>Your network</h2></div>
+            <div class="graph-legend"><span><i class="legend-dot node-dot"></i> Vertex</span><span><i class="legend-line"></i> Edge weight</span><span><i class="legend-line route-line"></i> Shortest route</span></div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="graphCanvas"></canvas>
+            <div id="emptyHint" class="empty-hint"><div class="empty-icon">◇</div><strong>Your graph starts here</strong><span>Load a sample or choose “Add node” and click the canvas.</span></div>
+          </div>
+          <div class="canvas-footer"><span id="graphCounts">0 vertices · 0 edges</span><span id="canvasStatus">Select a tool to edit the graph</span></div>
+        </section>
+
+        <section class="results-grid">
+          <article class="result-card route-card">
+            <div class="card-kicker">SHORTEST PATH RESULT</div>
+            <h3>Best route</h3>
+            <div id="pathDisplay" class="path-display empty-result">Run Dijkstra to see the route.</div>
+            <div class="cost-strip"><div><span class="cost-caption">TOTAL COST</span><strong id="costDisplay">—</strong></div><span class="cost-icon">↗</span></div>
+          </article>
+          <article class="result-card">
+            <div class="card-kicker">DISTANCE TABLE</div>
+            <h3>From source</h3>
+            <div class="table-wrap"><table><thead><tr><th>Vertex</th><th>Distance</th></tr></thead><tbody id="distanceBody"><tr><td colspan="2" class="table-empty">No results yet</td></tr></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="matrix-card">
+          <div class="matrix-heading"><div><div class="card-kicker">GRAPH REPRESENTATION</div><h2>Weighted adjacency matrix</h2></div><span class="matrix-badge">∞ = no direct edge</span></div>
+          <div id="matrixContainer" class="matrix-container"><div class="matrix-empty">Load or create a graph to display its weighted matrix.</div></div>
+        </section>
+        <footer class="footer-note">DIJKSTRA STUDIO <span>•</span> Greedy shortest-path algorithm <span>•</span> Python + Web UI</footer>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="nodeDialog" class="modal">
+    <form method="dialog" id="nodeForm"><div class="modal-kicker">NEW VERTEX</div><h2>Add a node</h2><p>Choose a unique name for this vertex.</p><input id="nodeNameInput" class="field" placeholder="e.g. A, B, Start" autocomplete="off"><div class="modal-actions"><button class="btn btn-quiet" value="cancel">Cancel</button><button id="confirmNodeBtn" class="btn btn-primary" value="default">Add node</button></div></form>
+  </dialog>
+  <dialog id="edgeDialog" class="modal">
+    <form method="dialog" id="edgeForm"><div class="modal-kicker">WEIGHTED CONNECTION</div><h2>Add an edge</h2><p id="edgePrompt">Set the cost of this connection.</p><input id="edgeWeightInput" class="field" type="number" min="0" step="any" value="1"><div class="modal-actions"><button class="btn btn-quiet" value="cancel">Cancel</button><button id="confirmEdgeBtn" class="btn btn-primary" value="default">Add edge</button></div></form>
+  </dialog>
+  <div id="toast" class="toast"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
