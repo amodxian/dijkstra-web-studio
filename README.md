@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Dijkstra Web Studio
 
 A light-themed browser interface for learning and experimenting with Dijkstra's shortest-path algorithm. Python provides the graph and algorithm API; HTML, CSS and JavaScript provide the interactive web UI.
@@ -72,3 +73,7 @@ dijkstra_web_studio/
     ├── styles.css
     └── app.js
 ```
+=======
+# dijkstra-web-studio
+Interactive Dijkstra shortest path visualization using Python and Web technologies
+>>>>>>> 9c30cb765341b587d8003909686583042c3cf3b0
